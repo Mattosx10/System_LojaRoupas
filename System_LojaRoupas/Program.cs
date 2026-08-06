@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,13 +21,15 @@ namespace System_LojaRoupas
                 Menu();
                 Console.Write("Selecione uma opção: ");
                 opcao = int.Parse(Console.ReadLine());
-                Console.Write("------------------------------------\n");
+                Console.Write("═══════════════════════════════════════\n");
 
                 switch (opcao)
                 {
                     case 1:
                         Console.Clear();
-                        Console.WriteLine("- Opção 1: Cadastrar Produtos\n\n");
+                        Console.WriteLine("╔══════════════════════════════════════════╗");
+                        Console.WriteLine("║     Opção 1: Cadastrar Produtos          ║");
+                        Console.WriteLine("╚══════════════════════════════════════════╝\n\n");
                         CadastroP(ref contProduto, ref cProdutos);
                         contProduto++;
                         break;
@@ -63,14 +65,21 @@ namespace System_LojaRoupas
         }
         static void Menu()
         {
-            Console.Write("----------------------------------\n");
-            Console.Write("               ROUPAS+\n");
-            Console.Write("----------------------------------\n");
-            Console.WriteLine("\n Menu:\n");
-            Console.WriteLine(" 1. Cadastrar Produtos  \n 2. Realizar Venda  \n 3. Relatório de Vendas  \n 4. Relatório de Vendas por Funcionário  \n 0. Sair \n");
-            Console.Write("------------------------------------\n");
-        }
-        static void CadastroP(ref int cont, ref string[,] cProdutos)
+            Console.WriteLine("╔══════════════════════════════════════════╗");
+            Console.WriteLine("║                 ROUPAS+                  ║");
+            Console.WriteLine("╠══════════════════════════════════════════╣");
+            Console.WriteLine("║                                          ║");
+            Console.WriteLine("║  Menu:                                   ║");
+            Console.WriteLine("║                                          ║");
+            Console.WriteLine("║  1. Cadastrar Produtos                   ║");
+            Console.WriteLine("║  2. Realizar Venda                       ║");
+            Console.WriteLine("║  3. Relatório de Vendas                  ║");
+            Console.WriteLine("║  4. Relatório de Vendas por Funcionário  ║");
+            Console.WriteLine("║  0. Sair                                 ║");
+            Console.WriteLine("║                                          ║");
+            Console.WriteLine("╚══════════════════════════════════════════╝");
+
+        } static void CadastroP(ref int cont, ref string[,] cProdutos)
         {
             string codProduto, decProduto, precoProduto, etqProduto;
 
@@ -78,9 +87,13 @@ namespace System_LojaRoupas
             codProduto = Console.ReadLine();
             if (VerificarCodigo(codProduto, cProdutos, cont) == true)
             {
-                Console.WriteLine("- Código de produto já existente.");
-                Console.WriteLine("\n- Deseja Atualizar a quantidade do produto? (S/N)");
-                Console.Write("- Resposta: ");
+                Console.WriteLine("   ╔═══════════════════════════════════════════╗");
+                Console.WriteLine("   ║     Código de produto já existente!       ║");
+                Console.WriteLine("   ╚═══════════════════════════════════════════╝");
+                Console.WriteLine("╔═══════════════════════════════════════════════════╗");
+                Console.WriteLine("║  Deseja Atualizar a quantidade do produto? (S/N)  ║ ");
+                Console.WriteLine("╚═══════════════════════════════════════════════════╝");
+                Console.Write(" \n- Resposta: ");
                 string resposta = Console.ReadLine();
 
                 if (resposta.ToUpper() == "S")
@@ -88,12 +101,19 @@ namespace System_LojaRoupas
                     Console.Write("\n- Informe a Quantidade que deseja adicionar ao estoque do produto: ");
                     string qtdAdicionar = Console.ReadLine();
                     AtualizarQuantidade2(codProduto, cProdutos, qtdAdicionar);
-                    Console.Write("\n- Produto atualizado com sucesso!");
+                    Console.Clear();
+                    Console.WriteLine("╔═══════════════════════════════════════════╗");
+                    Console.WriteLine("║      Produto atualizado com sucesso!      ║");
+                    Console.WriteLine("╚═══════════════════════════════════════════╝");
                     cont--;
                 }
                 else
                 {
-                    Console.WriteLine("- Cadastro do produto cancelado.");
+                    Console.Clear();
+                    Console.WriteLine("╔═══════════════════════════════════════════╗");
+                    Console.WriteLine("║            Cadastro cancelado!            ║");
+                    Console.WriteLine("╚═══════════════════════════════════════════╝");
+
                     cont--;
                 }
                 return;
@@ -123,17 +143,13 @@ namespace System_LojaRoupas
                 cProdutos = cProdutosNovo;
 
                 Console.WriteLine();
-                for (int l = 0; l < cont; l++)
-                {
-                    for (int c = 0; c < 4; c++)
-                    {
-                        Console.Write(cProdutos[l, c] + " \t|");
-                    }
-                    Console.WriteLine();
-                    Console.WriteLine("--------------------------------------");
-                }
+                
             }
-            Console.WriteLine("\n- Cadastro de produto realizado com sucesso!");
+            Console.Clear();
+            Console.WriteLine("╔═══════════════════════════════════════════╗");
+            Console.WriteLine("║ Cadastro de produto realizado com sucesso!║");
+            Console.WriteLine("╚═══════════════════════════════════════════╝");
+            
         }
         static void RealizarVenda(ref string[,] cProdutos, ref string[,] cVendas, ref int contVendas)
         {
@@ -143,7 +159,10 @@ namespace System_LojaRoupas
             string codProduto = Console.ReadLine();
             if (VerificarCodigo(codProduto, cProdutos, cProdutos.GetLength(0)) == false)
             {
-                Console.WriteLine("- Produto não encontrado. Tente novamente");
+                Console.Clear();
+                Console.WriteLine("╔═══════════════════════════════════════════╗");
+                Console.WriteLine("║  Produto não encontrado. Tente novamente  ║");
+                Console.WriteLine("╚═══════════════════════════════════════════╝");
                 contVendas--;
                 return;
             }
@@ -156,7 +175,10 @@ namespace System_LojaRoupas
                 string qtdVendas = Console.ReadLine();
                 if (VerificandoQtd(qtdVendas, cProdutos, codProduto) == false)
                 {
-                    Console.WriteLine("- Quantidade em estoque insuficiente para realizar a venda. Tente novamente.");
+                    Console.Clear();
+                    Console.WriteLine("╔═══════════════════════════════════════════════════════════════════════════════╗");
+                    Console.WriteLine("║   Quantidade em estoque insuficiente para realizar a venda. Tente novamente.  ║");
+                    Console.WriteLine("╚═══════════════════════════════════════════════════════════════════════════════╝");
                     contVendas--;
                     return;
                 }
@@ -176,24 +198,18 @@ namespace System_LojaRoupas
                 cVendasNovo[contVendas - 1, 2] = qtdVendas;
                 cVendas = cVendasNovo;
 
-                for (int l = 0; l < contVendas; l++)
-                {
-                    for (int c = 0; c < 3; c++)
-                    {
-                        Console.Write(cVendas[l, c] + " \t|");
-                    }
-                    Console.WriteLine();
-                    Console.WriteLine("--------------------------------------");
-                }
+                
             }
-            Console.WriteLine("\n- Venda realizada com sucesso!");
+            Console.WriteLine("╔═══════════════════════════════════════════╗");
+            Console.WriteLine("║       Venda realizada com sucesso!        ║");
+            Console.WriteLine("╚═══════════════════════════════════════════╝");
         }
         static void RelatorioVendas(ref string[,] cVendas, ref int contVendas, string[,] cProdutos)
         {
             double totalVendas = 0;
-
-            Console.WriteLine("\n RELATÓRIO DE VENDAS ");
-            Console.WriteLine("--------------------------------------------");
+            Console.WriteLine(" ╔═══════════════════════════════════════╗");
+            Console.WriteLine(" ║        RELATÓRIO DE VENDAS            ║");
+            Console.WriteLine(" ╚═══════════════════════════════════════╝\n");
 
             if (contVendas == 0)
             {
@@ -229,22 +245,26 @@ namespace System_LojaRoupas
                     RelatorioVendas[l, 2] = (double.Parse(RelatorioVendas[l, 2]) * double.Parse(cProdutos[linhaencontrada, 2])).ToString();
                 }
             }
-            Console.WriteLine("\nProduto  | Funcionário |  Vendas \n");
-            Console.WriteLine("------------------------------------------------");
+            Console.WriteLine("╔═════════════════════════════════════════════════╗");
+            Console.WriteLine("║       Produto  ║ Funcionário ║  Vendas          ║");
+            Console.WriteLine("╚═════════════════════════════════════════════════╝\n");
+            Console.WriteLine("╔═══════════════════════════════════════════╗");
             for (int l = 0; l < contVendas; l++)
             {
-                Console.WriteLine(RelatorioVendas[l, 0] + "   \t|   " + RelatorioVendas[l, 1] + "   \t|   R$  " + RelatorioVendas[l, 2]);
-                Console.WriteLine("------------------------------------------------");
+                Console.WriteLine(  RelatorioVendas[l, 0] + "   \t|   " + RelatorioVendas[l, 1] + "   \t|   R$  " + RelatorioVendas[l, 2]);
+                Console.WriteLine("╚═════════════════════════════════════════════════╝");
             }
-            Console.WriteLine("\n--------------------------------------------");
-            Console.Write(" Total de todas as vendas: R$ " + totalVendas);
-            Console.WriteLine("\n--------------------------------------------");
+            Console.WriteLine("╔═════════════════════════════════════════════════╗");
+            Console.WriteLine("   Total de todas as vendas: R$ " + totalVendas );
+            Console.WriteLine("╚═════════════════════════════════════════════════╝");
         }
         static void RelatorioVendasFuncionarios(string[,] cVendas, ref int contVendas, string[,] cProdutos, ref string codFuncionario)
         {
             if (contVendas == 0 || cVendas.GetLength(0) == 0)
             {
-                Console.WriteLine("\n- Nenhuma venda registrada no sistema.");
+                Console.WriteLine("\n╔═════════════════════════════════════════════════╗");
+                Console.WriteLine("║   - Nenhuma venda registrada no sistema.        ║");
+                Console.WriteLine("╚═════════════════════════════════════════════════╝");
                 return;
             }
 
@@ -262,9 +282,9 @@ namespace System_LojaRoupas
             }
 
             Console.WriteLine($"\n   Relatório de vendas por Funcionário: {codFuncionario}");
-            Console.WriteLine("--------------------------------------------");
-            Console.WriteLine("   Produto  | Funcionário | Valor da Venda");
-            Console.WriteLine("--------------------------------------------");
+            Console.WriteLine("╔═════════════════════════════════════════════════╗");
+            Console.WriteLine("║     Produto  ║ Funcionário ║ Valor da Venda     ║");
+            Console.WriteLine("╚═════════════════════════════════════════════════╝\n\n");
             for (int l = 0; l < linhas; l++)
             {
                 string prodCod = cVendas[l, 0];
@@ -297,20 +317,23 @@ namespace System_LojaRoupas
                     double valorVenda = preco * quantidade;
                     totalFuncionario += valorVenda;
 
-                    Console.WriteLine($"   {prodCod}   \t|   {funcCod}   \t|   R$ {valorVenda:F2}");
-                    Console.WriteLine("------------------------------------");
+                    Console.WriteLine($"    {prodCod}   \t|   {funcCod}   \t|   R$ {valorVenda:F2}");
+                    Console.WriteLine("══════════════════════════════════════════════════════════");
                 }
 
             }
             if (!encontrou)
             {
-                Console.WriteLine("\n Nenhuma venda encontrada para o funcionário informado.");
+                Console.WriteLine("╔═════════════════════════════════════════════════════════╗");
+                Console.WriteLine("║  Nenhuma venda encontrada para o funcionário informado. ║");
+                Console.WriteLine("╚═════════════════════════════════════════════════════════╝");
                 return;
             }
             double comissao = totalFuncionario * 0.10;
-
-            Console.WriteLine($"\n Total de vendas do funcionário: R$ {totalFuncionario:F2}");
-            Console.WriteLine($" Comissão do funcionário 10%: R$ {comissao:F2}");
+            
+            Console.WriteLine($"║  Total de vendas do funcionário: R$ {totalFuncionario:F2} \n");
+            Console.WriteLine($"║  Comissão do funcionário 10%: R$ {comissao:F2}            ");
+            
         }
         static bool VerificarCodigo(string codProduto, string[,] cProdutos, int cont)
         {
