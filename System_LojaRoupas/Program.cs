@@ -230,7 +230,7 @@ namespace System_LojaRoupas
                 string codProcurado = RelatorioVendas[l, 0];
                 int linhaencontrada = -1;
 
-                for (int linhaProduto = 0; linhaProduto < contVendas; linhaProduto++)
+                for (int linhaProduto = 0; linhaProduto < cProdutos.GetLength(0); linhaProduto++)
                 {
                     if (cProdutos[linhaProduto, 0] == codProcurado)
                     {
