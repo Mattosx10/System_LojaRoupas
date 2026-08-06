@@ -1,23 +1,16 @@
-#👕 Sistema de Gestão para Loja de Roupas
+# 🛒 Sales & Inventory Management System
 
-Este é um sistema desenvolvido em C# focado no gerenciamento e automação de rotinas comerciais para lojas de vestuário. O projeto foi estruturado para resolver problemas reais de controle de estoque e fluxo de vendas de forma simples e eficiente.
+Academic project developed for the Analysis and Systems Development course at Faculdade Cotemig.
 
-## 🚀 Funcionalidades Principais
+The objective of this project was to apply programming logic concepts using C#, including methods, arrays, conditional structures, loops and business rules.
 
-* **🛒 Módulo de Vendas:** Realização de checkout de produtos com cálculo automático do valor total e baixa automática no estoque.
-* **📝 Cadastro e Estoque:** Registro completo de itens contendo código, nome, quantidade e preço.
-* **📊 Relatórios Financeiros:** Geração de relatórios com o histórico das vendas realizadas.
+The system allows users to:
 
-## 🛠️ Tecnologias Utilizadas
+- Register products
+- Manage inventory
+- Process sales
+- Generate sales reports
+- Generate employee sales reports
+- Calculate sales commissions
 
-* **Linguagem:** C#
-* **Plataforma:** .NET
-
-## 💻 Como Executar o Projeto
-
-1. Faça o clone deste repositório para sua máquina local:
-   ```bash
-   git clone https://github.com
-   ```
-2. Abra o arquivo da solução (`.sln`) utilizando o **Visual Studio**.
-3. Pressione a tecla `F5` ou clique em **Start** para compilar e rodar a aplicação.
+This project represents my learning process during the early stages of the course and demonstrates the practical application of the concepts covered in class.
